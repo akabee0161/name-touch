@@ -1,31 +1,43 @@
-# なまえタッチ
+# なまえタッチ (name-touch)
 
-2 歳向けの知育ゲーム。種類ごとのページに絵が並び、触ると絵がはねて、なまえを読み上げる。字が読めなくても遊べる。
+絵をタッチすると、名前を読み上げます。2 歳からの、字が読めなくても遊べる知育ゲームです。
 
-公開先: https://ankardo.com/play/name-touch/ （カタログは https://ankardo.com/games/name-touch ）
+*Touch a picture to hear its name. An educational game for ages 2 and up; no reading needed. → [English README](README.en.md)*
 
-## 作り方
+▶ [遊ぶ](https://ankardo.com/play/name-touch/)（タブレット・スマホの横向き・PC。無料で、広告も登録もありません）
 
-- Vite + TypeScript + Vitest + Biome。`base` は `/play/name-touch/`、ビルドの出力は `out/play/name-touch/`
-- `src/common/`: 知育ゲーム 9 本で共通の部分（素材の一覧・音・長押し・タイトル画面）。あとで ankardo のひな形に切り出す
-- `src/game/`: なまえタッチの遊び
-- `public/chiiku/`: 共通素材（絵・声・一覧・クレジット。鳴き声は入れない）。ankardo の `shared-assets/chiiku/` のコピーで、手で直さない。コピーし直すには ankardo のフォルダで `./scripts/copy-assets.sh chiiku <このリポジトリのパス> --no-cry`（鳴き声 `cry/` は、このゲームが鳴らさない CC BY-SA の録音を配らないため入れない）。コピー元は `chiiku-assets.md`
+<img src="https://ankardo.com/screenshots/name-touch/01.png" width="480" alt="なまえタッチの画面">
 
-```sh
-npm install
+## 遊び方
+
+- 絵をタッチすると、はねて名前を言う
+- どうぶつ・むし・みずのいきもの・やさい・たべものの絵を、左右の矢印でめくる
+- 左上のボタンを長押しすると、はじめの画面に戻る
+
+## 開発
+
+[Ankardo](https://github.com/akabee0161/ankardo) の知育ゲームの1本目です。ここで作った共通部分が、ほかの知育ゲームのひな形になりました。TypeScript と Vite で書いています。
+
+```bash
+npx npm@10 ci   # npm 10 で入れる（CI と同じ版）
 npm run dev     # 開発サーバ
-npm test        # Vitest
-npm run lint    # Biome
-npm run build   # tsc → vite build（out/ に出る）
+npm test        # テスト
+npm run build   # 型の検査とビルド
 ```
 
-## クレジット
+| 場所 | 中身 |
+|---|---|
+| `src/game/` | このゲームの遊び |
+| `src/common/` | 知育ゲームに共通の部分（音・画面・長押しなど） |
+| `public/chiiku/` | 共通の絵と声。ankardo からのコピーなので、ここでは直さない |
 
-- 声: VOICEVOX:ずんだもん（タイトル画面の下に出す）
-- 絵: illust-asset-forge で生成
-- 素材の出典と条件は `public/chiiku/CREDITS.md`
+`develop` へのマージで確認用のプレビュー、`main` へのマージで本番に、GitHub Actions が公開します。
 
-## デプロイ
+## 詳しい文書
 
-- `develop` へのマージ: 確認用のプレビュー（`.github/workflows/preview.yml`）
-- `main` へのマージ: 本番（`.github/workflows/deploy.yml`）。ankardo のカタログへの登録は ankardo 側で行う（`.claude/skills/new-game/SKILL.md`）
+- [開発の手引き](docs/development.md)：作り方と、直すときの注意
+
+## ライセンスとクレジット
+
+- 声: VOICEVOX:ずんだもん
+- 素材の出典と条件は [`public/chiiku/CREDITS.md`](public/chiiku/CREDITS.md)
